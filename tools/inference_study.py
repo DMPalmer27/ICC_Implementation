@@ -10,6 +10,9 @@ Description: The inference study behind the paper (docs/INFERENCE.md section 5).
       F  format: f_X x f_w on a few sources, every cell through the scheme
       C  cost vs stored rows N: measured d = 1, and the d = 2 training-query plan beside it
       R  real data: diabetes (linear) and wine (softmax), over a format grid
+      B  breast cancer (logistic, 30 features), same format grid as R; run separately
+         (overnight): lambda ~ 5,400-7,100, ~20 min per run, and the f = 8/8, 8-sigma cell
+         crosses the galois native limit, so the grid is ordered cheapest first
 
     Seeds: run seed -> SeedSequence -> independent 'train', 'store', 'labels', 'scheme'
     streams, so the stored rows never overlap the training rows and changing one stream
@@ -221,6 +224,13 @@ def grid(exp: str, fast: bool) -> list:
                     for clip in ([4.0] if fast else [4.0, 8.0]):
                         specs.append(dict(exp="R", family=name, task=None, f_X=f_X, f_w=f_w,
                                           clip_X=clip, seed=0))
+    elif exp == "B":
+        for f_X in ([4] if fast else [4, 6, 8]):
+            for f_w in ([4] if fast else [4, 6, 8]):
+                for clip in ([4.0] if fast else [4.0, 8.0]):
+                    specs.append(dict(exp="B", family="breast_cancer", task=None, f_X=f_X,
+                                      f_w=f_w, clip_X=clip, seed=0))
+        specs.sort(key=lambda s: (s["f_X"] + s["f_w"], s["clip_X"]))   # cheapest field first
     else:
         raise ValueError(f"unknown experiment {exp!r}")
     return specs
@@ -252,7 +262,7 @@ def run_spec(spec: dict) -> dict:
     """
     from q_sweep import power_source
     power, start = power_source(), time.time()
-    if spec["exp"] == "R":
+    if spec["exp"] in ("R", "B"):
         row = run_real(spec["family"], spec["f_X"], spec["f_w"], spec["clip_X"], spec["seed"])
     else:
         row = run_synthetic(spec["family"], spec["rho"], spec["task"], spec["P"], spec["N"],
@@ -295,7 +305,7 @@ def mark_sleep_events(rows: list):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("Usage:")[0],
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--exp", default="all", help="S, F, C, R or all")
+    ap.add_argument("--exp", default="all", help="S, F, C, R or all (B, breast cancer, only by name)")
     ap.add_argument("--fast", action="store_true", help="smoke-test grids (minutes)")
     ap.add_argument("--resume", action="store_true", help="skip runs already in the CSV")
     ap.add_argument("--dry-run", action="store_true", help="list the grid sizes and exit")

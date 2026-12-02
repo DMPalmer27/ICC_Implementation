@@ -1,0 +1,18 @@
+== B: 18 to run (0 already done)
+[B 1/18]  breast_cancer logistic n= 8520 f=4/4 log2q=16.9 m=6723 exact=284/284 err=1.32e+01 bound=1.56e+01 1614.3s
+[B 2/18]  breast_cancer logistic n= 8520 f=4/4 log2q=17.9 m=6823 exact=284/284 err=4.32e+00 bound=7.27e+00 1674.8s
+[B 3/18]  breast_cancer logistic n= 8520 f=4/6 log2q=18.9 m=6914 exact=284/284 err=1.33e+01 bound=1.42e+01 1748.1s
+[B 4/18]  breast_cancer logistic n= 8520 f=6/4 log2q=18.9 m=6013 exact=284/284 err=1.32e+01 bound=1.52e+01 1190.0s
+[B 5/18]  breast_cancer logistic n= 8520 f=4/6 log2q=19.9 m=6994 exact=284/284 err=4.52e+00 bound=5.57e+00 1800.4s
+[B 6/18]  breast_cancer logistic n= 8520 f=6/4 log2q=19.9 m=6139 exact=284/284 err=4.35e+00 bound=6.87e+00 1268.3s
+[B 7/18]  breast_cancer logistic n= 8520 f=4/8 log2q=20.9 m=7067 exact=284/284 err=1.32e+01 bound=1.39e+01 2778.1s
+[B 8/18]  breast_cancer logistic n= 8520 f=6/6 log2q=20.9 m=6253 exact=284/284 err=1.33e+01 bound=1.39e+01 2060.8s
+[B 9/18]  breast_cancer logistic n= 8520 f=8/4 log2q=20.9 m=5439 exact=284/284 err=1.32e+01 bound=1.51e+01 1392.8s
+[B 10/18]  breast_cancer logistic n= 8520 f=4/8 log2q=21.9 m=7134 exact=284/284 err=4.44e+00 bound=5.14e+00 2868.2s
+[B 11/18]  breast_cancer logistic n= 8520 f=6/6 log2q=21.9 m=6356 exact=284/284 err=4.55e+00 bound=5.18e+00 2143.1s
+[B 12/18]  breast_cancer logistic n= 8520 f=8/4 log2q=21.9 m=5579 exact=284/284 err=4.35e+00 bound=6.77e+00 1468.0s
+[B 13/18]  breast_cancer logistic n= 8520 f=6/8 log2q=22.9 m=6451 exact=284/284 err=1.33e+01 bound=1.35e+01 2209.6s
+[B 14/18]  breast_cancer logistic n= 8520 f=8/6 log2q=22.9 m=5708 exact=284/284 err=1.33e+01 bound=1.38e+01 1561.8s
+[B 15/18]  breast_cancer logistic n= 8520 f=6/8 log2q=23.9 m=6538 exact=284/284 err=4.47e+00 bound=4.76e+00 2304.6s
+[B 16/18]  breast_cancer logistic n= 8520 f=8/6 log2q=23.9 m=5825 exact=284/284 err=4.55e+00 bound=5.09e+00 1726.5s
+[B 17/18]  breast_cancer logistic n= 8520 f=8/8 log2q=24.9 m=5934 exact=284/284 err=1.33e+01 bound=1.34e+01 1800.6s
